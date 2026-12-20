@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Versions · Schwarz auf Weiss</title>
+<style>
+  html,body{margin:0;background:#fff;color:#000;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+  a.back{position:fixed;top:24px;left:28px;color:#000;text-decoration:none;font-size:.9rem;letter-spacing:.1em;text-transform:uppercase;z-index:1}
+  main{max-width:720px;margin:0 auto;padding:96px 24px 140px;text-align:left}
+  h1{font-size:clamp(2rem,5vw,3.4rem);font-weight:800;letter-spacing:-.02em;margin:0 0 .3em;text-align:center}
+  .line{width:64px;height:4px;background:#000;margin:0 auto 2.4rem}
+  h2{font-size:1.15rem;font-weight:700;letter-spacing:.02em;margin:2.1em 0 .7em}
+  p,address{font-size:1.05rem;line-height:1.65;margin:0 0 1em;font-style:normal}
+  ul{font-size:1.05rem;line-height:1.65;margin:.2em 0 1em;padding-left:1.2em}
+  li{margin:.2em 0}
+  a{color:#000}
+  .stand{margin-top:2.2em;font-size:.95rem}
+  footer{position:fixed;bottom:18px;left:0;width:100%;text-align:center;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;background:#fff;padding-top:8px}
+  footer .legal{margin-top:10px;letter-spacing:.04em;text-transform:none;font-size:.75rem}
+  footer .legal a{color:#000;text-decoration:none;margin:0 .8em}
+  footer .legal a:hover{text-decoration:underline}
+  footer a.edit-link{color:inherit;text-decoration:none;cursor:default}
+  footer a.edit-link:hover,footer a.edit-link:focus,footer a.edit-link:active,footer a.edit-link:visited{color:inherit;text-decoration:none;outline:none}
+
+  #cookie-banner{position:fixed;left:16px;right:16px;bottom:96px;z-index:20;max-width:560px;margin:0 auto;background:#fff;color:#000;border:2px solid #000;padding:16px 18px;font-size:.9rem;line-height:1.5;letter-spacing:normal;text-transform:none;text-align:left;box-sizing:border-box}
+  #cookie-banner p{margin:0 0 12px;font-size:.9rem;line-height:1.5;max-width:none}
+  #cookie-banner a{color:#000}
+  #cookie-banner .cookie-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+  #cookie-banner button,.cookie-settings{font:inherit;font-size:.9rem;padding:8px 16px;border:2px solid #000;background:#fff;color:#000;cursor:pointer}
+  #cookie-banner button:hover,.cookie-settings:hover{background:#000;color:#fff}
+  ul.versions{font-size:1.05rem;line-height:1.65;margin:.2em 0 1em;padding-left:0;list-style:none}
+  ul.versions li{margin:.6em 0}
+  ol.versions .date{color:#444}
+  footer{position:static;width:100%;padding:0 24px 28px;box-sizing:border-box;text-align:center;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:#000}
+</style>
+<script>
+(function () {
+  var ID = 'G-G9HEB6V4ZZ';
+  var KEY = 'saw-analytics-consent';
+  function readChoice() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function saveChoice(value) { try { localStorage.setItem(KEY, value); } catch (e) {} }
+  function loadAnalytics() {
+    if (window.__sawAnalyticsLoaded) return;
+    window.__sawAnalyticsLoaded = true;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', ID);
+  }
+  function removeAnalyticsCookies() {
+    var host = location.hostname;
+    document.cookie.split(';').forEach(function (part) {
+      var name = part.split('=')[0].trim();
+      if (name === '_ga' || name.indexOf('_ga_') === 0 || name === '_gid' || name.indexOf('_gat') === 0) {
+        document.cookie = name + '=; Max-Age=0; path=/';
+        document.cookie = name + '=; Max-Age=0; path=/; domain=' + host;
+        document.cookie = name + '=; Max-Age=0; path=/; domain=.' + host;
+        document.cookie = name + '=; Max-Age=0; path=/; domain=.schwarz-auf-weiss.net';
+      }
+    });
+  }
+  function hideBanner() {
+    var b = document.getElementById('cookie-banner');
+    if (b) b.remove();
+  }
+  function showBanner() {
+    hideBanner();
+    var box = document.createElement('div');
+    box.id = 'cookie-banner';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-label', 'Einwilligung zu Google Analytics');
+    box.innerHTML = '<p>Diese Website möchte Google Analytics verwenden, um die Nutzung der Seiten statistisch auszuwerten. Google Analytics wird nur geladen, wenn Sie zustimmen. Mehr dazu steht in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>' +
+      '<div class="cookie-actions"><button type="button" data-choice="denied">Ablehnen</button><button type="button" data-choice="granted">Akzeptieren</button></div>';
+    box.addEventListener('click', function (event) {
+      var choice = event.target && event.target.getAttribute('data-choice');
+      if (!choice) return;
+      saveChoice(choice);
+      hideBanner();
+      if (choice === 'granted') {
+        loadAnalytics();
+      } else {
+        removeAnalyticsCookies();
+        if (window.__sawAnalyticsLoaded) location.reload();
+      }
+    });
+    document.body.appendChild(box);
+  }
+  window.sawCookieSettings = showBanner;
+  document.addEventListener('click', function (event) {
+    if (event.target && event.target.closest && event.target.closest('.cookie-settings')) {
+      event.preventDefault();
+      showBanner();
+    }
+  });
+  var choice = readChoice();
+  if (choice === 'granted') {
+    loadAnalytics();
+  } else if (choice !== 'denied') {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', showBanner);
+    else showBanner();
+  }
+})();
+</script>
+</head>
+<body>
+<a class="back" href="index.html">← Back</a>
+<main>
+  <h1>Versions</h1>
+  <div class="line"></div>
+  <ul class="versions">
+    <li><a href="https://github.com/patricksbrzesny/schwarz-auf-weiss-web/commit/a57acde">Version 1</a> <span class="date">(28.11.2026)</span>: The first version of the website was published with the homepage “Scrum XP by CI CD CT” and the Sprint 0 Goal page.</li>
+    <li><a href="https://github.com/patricksbrzesny/schwarz-auf-weiss-web/commit/f62cd3d">Version 2</a> <span class="date">(28.11.2026)</span>: The Impressum and the privacy statement were added and linked in the footer of the pages.</li>
+    <li><a href="https://github.com/patricksbrzesny/schwarz-auf-weiss-web/commit/62f2c58">Version 3</a> <span class="date">(28.11.2026)</span>: The CNAME file for the custom domain www.schwarz-auf-weiss.net was restored after it had been deleted.</li>
+    <li><a href="https://github.com/patricksbrzesny/schwarz-auf-weiss-web/commit/56d8f3e">Version 4</a> <span class="date">(20.12.2026)</span>: The names in the homepage footer were changed to Steffen Kaup and Qihui Jiang.</li>
+    <li><a href="https://github.com/patricksbrzesny/schwarz-auf-weiss-web/commit/c964184">Version 5</a> <span class="date">(20.12.2026)</span>: The title was changed to “E2E CI CD CT by scaled Scrum XP”.</li>
+    <li><a href="https://github.com/patricksbrzesny/schwarz-auf-weiss-web/commit/f9b8270">Version 6</a> <span class="date">(20.12.2026)</span>: The homepage footer was changed to “Written bei Patrick Sbrzesny”, and “assisted by AI” was moved to the end.</li>
+    <li><a href="https://github.com/patricksbrzesny/schwarz-auf-weiss-web/commit/9332b05">Version 7</a> <span class="date">(20.12.2026)</span>: “assisted by AI” was changed to “executed and published by AI”.</li>
+    <li><a href="https://github.com/patricksbrzesny/schwarz-auf-weiss-web/commit/7f384e5">Version 8</a> <span class="date">(20.12.2026)</span>: The text about delivering Version 0.2 to the customer as fast as possible was added to the Sprint 0 Goal page.</li>
+    <li><a href="https://github.com/patricksbrzesny/schwarz-auf-weiss-web/commit/c18f15a">Version 9</a> <span class="date">(20.12.2026)</span>: The Sprint 0 Goal was redefined as establishing a Product Increment Delivery Pipeline that delivers at least a minimal Product Increment in a day or less.</li>
+    <li><a href="https://github.com/patricksbrzesny/schwarz-auf-weiss-web/commit/aadf959">Version 10</a> <span class="date">(20.12.2026)</span>: The footer text schwarz-auf-weiss.net on each page was linked to the GitHub page where that page can be edited.</li>
+    <li><a href="https://github.com/patricksbrzesny/schwarz-auf-weiss-web/commit/debbedc">Version 11</a> <span class="date">(20.12.2026)</span>: The Sprint 0 description was changed to “First the team delivers product version 0.1 to the customer as fast as possible.”</li>
+    <li><a href="https://github.com/patricksbrzesny/schwarz-auf-weiss-web/commit/64f15e4">Version 12</a> <span class="date">(20.12.2026)</span>: Google Analytics was added with a consent notice, and the privacy statement was updated accordingly.</li>
+    <li><a href="https://github.com/patricksbrzesny/schwarz-auf-weiss-web/commit/23505f7">Version 13</a> <span class="date">(20.12.2026)</span>: “Joe Justice” in the homepage footer was linked to his LinkedIn post.</li>
+    <li><a href="https://github.com/patricksbrzesny/schwarz-auf-weiss-web/commit/17fd1e1">Version 14</a> <span class="date">(20.12.2026)</span>: A summary of the LinkedIn post and a segue to making Sprint 0 green were added to the homepage.</li>
+    <li><a href="https://github.com/patricksbrzesny/schwarz-auf-weiss-web/commit/ed64962">Version 15</a> <span class="date">(20.12.2026)</span>: The summary was replaced by the embedded original LinkedIn post, and the privacy statement gained a section about the embedded LinkedIn post.</li>
+    <li><a href="https://github.com/patricksbrzesny/schwarz-auf-weiss-web/commit/d6bf24c">Version 16</a> <span class="date">(20.12.2026)</span>: The segue was changed to “Say Yes to Acceptance Test Driven Development to accelerate your product increment delivery to Tesla speed.”</li>
+    <li>Version 17 <span class="date">(20.12.2026)</span>: “Acceptance Test Driven Development” was set in green, the version number was added to the homepage, and this Versions page was added.</li>
+  </ul>
+</main>
+<footer><a class="edit-link" href="https://github.com/patricksbrzesny/schwarz-auf-weiss-web/edit/main/versions.html">schwarz-auf-weiss.net</a>
+<nav class="legal"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+</footer>
+</body>
+</html>
