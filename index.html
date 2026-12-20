@@ -6,14 +6,19 @@
 <title>E2E CI CD CT by scaled Scrum XP · Schwarz auf Weiss</title>
 <style>
   html,body{margin:0;height:100%;background:#fff;color:#000;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
-  main{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px}
+  main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 24px 56px;box-sizing:border-box}
+  .article{max-width:680px;margin:0 auto 1.8rem;text-align:left;font-size:1.05rem;line-height:1.6}
+  .article p{margin:0 0 1em}
+  .article a{color:#000}
+  .article .source{font-size:.9rem;color:#333}
+  .segue{max-width:680px;margin:0 auto 2rem;font-size:clamp(1.15rem,2.4vw,1.45rem);font-weight:600;line-height:1.45}
   h1{font-size:clamp(2.2rem,6vw,4.5rem);font-weight:800;letter-spacing:-.02em;margin:0 0 .3em}
   h1 span{font-weight:300}
   .line{width:64px;height:4px;background:#000;margin:0 auto 2.4rem}
   a.cta{display:inline-block;padding:18px 40px;border:3px solid #000;color:#000;text-decoration:none;font-size:1.25rem;font-weight:600;letter-spacing:.04em;transition:all .2s}
   a.cta:hover{background:#000;color:#fff}
   .red{color:#d00000}
-  footer{position:fixed;bottom:18px;width:100%;text-align:center;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:#000}
+  footer{position:static;width:100%;padding:0 24px 28px;box-sizing:border-box;text-align:center;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:#000}
   footer .legal{margin-top:10px;letter-spacing:.04em;text-transform:none;font-size:.75rem}
   footer .legal a{color:#000;text-decoration:none;margin:0 .8em}
   footer .legal a:hover{text-decoration:underline}
@@ -21,7 +26,7 @@
   footer a.article-link{color:#000;text-decoration:underline}
   footer a.edit-link:hover,footer a.edit-link:focus,footer a.edit-link:active,footer a.edit-link:visited{color:inherit;text-decoration:none;outline:none}
 
-  #cookie-banner{position:fixed;left:16px;right:16px;bottom:96px;z-index:20;max-width:560px;margin:0 auto;background:#fff;color:#000;border:2px solid #000;padding:16px 18px;font-size:.9rem;line-height:1.5;letter-spacing:normal;text-transform:none;text-align:left;box-sizing:border-box}
+  #cookie-banner{position:fixed;left:16px;right:16px;bottom:16px;z-index:20;max-width:560px;margin:0 auto;background:#fff;color:#000;border:2px solid #000;padding:16px 18px;font-size:.9rem;line-height:1.5;letter-spacing:normal;text-transform:none;text-align:left;box-sizing:border-box}
   #cookie-banner p{margin:0 0 12px;font-size:.9rem;line-height:1.5;max-width:none}
   #cookie-banner a{color:#000}
   #cookie-banner .cookie-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
@@ -105,6 +110,14 @@
 <main>
   <h1>E2E CI CD CT <span>by</span> scaled Scrum XP</h1>
   <div class="line"></div>
+  <section class="article" aria-label="Summary of the LinkedIn post by Joe Justice">
+    <p>Joe Justice writes that AI may speed up engineering, yet many organizations still have approval queues that last a year. He points to Michael Göthe as an expert in finding and shortening those queues.</p>
+    <p>In the post Joe Justice shared, Michael Göthe recalls a session in which Joe Justice asked how long it would take to shorten a car’s braking distance, or the equivalent in another product. Almost everyone in the room answered: up to a year.</p>
+    <p>Michael Göthe contrasts that with the Tesla Model 3. In May 2018, Consumer Reports would not recommend it because it took too long to stop. Tesla released a software update, including to cars already being driven. About nine days after the first review, the car was tested again. Its braking distance was almost six meters shorter, and Consumer Reports recommended it.</p>
+    <p>According to Michael Göthe, the people in the room agreed that the year is spent waiting. Once they had a yes, the development itself would be quite quick.</p>
+    <p class="source">Summary of <a href="https://lnkd.in/p/gvjtH58u">the LinkedIn post by Joe Justice</a>, which shares a post by Michael Göthe.</p>
+  </section>
+  <p class="segue">Make Sprint 0 green, and accelerate your software delivery to Tesla speed.</p>
   <a class="cta" href="sprint-zero.html">Click here to make <span class="red">Sprint 0</span> green</a>
 </main>
 <footer><div style="letter-spacing:.05em;text-transform:none;font-size:.9rem;margin-bottom:8px">Written bei Patrick Sbrzesny. Inspired by <a class="article-link" href="https://lnkd.in/p/gvjtH58u">Joe Justice</a>, Steffen Kaup and Qihui Jiang, executed and published by AI.</div><a class="edit-link" href="https://github.com/patricksbrzesny/schwarz-auf-weiss-web/edit/main/index.html">schwarz-auf-weiss.net</a>
