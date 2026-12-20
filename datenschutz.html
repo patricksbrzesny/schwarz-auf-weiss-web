@@ -22,7 +22,86 @@
   footer .legal a:hover{text-decoration:underline}
   footer a.edit-link{color:inherit;text-decoration:none;cursor:default}
   footer a.edit-link:hover,footer a.edit-link:focus,footer a.edit-link:active,footer a.edit-link:visited{color:inherit;text-decoration:none;outline:none}
+
+  #cookie-banner{position:fixed;left:16px;right:16px;bottom:96px;z-index:20;max-width:560px;margin:0 auto;background:#fff;color:#000;border:2px solid #000;padding:16px 18px;font-size:.9rem;line-height:1.5;letter-spacing:normal;text-transform:none;text-align:left;box-sizing:border-box}
+  #cookie-banner p{margin:0 0 12px;font-size:.9rem;line-height:1.5;max-width:none}
+  #cookie-banner a{color:#000}
+  #cookie-banner .cookie-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+  #cookie-banner button,.cookie-settings{font:inherit;font-size:.9rem;padding:8px 16px;border:2px solid #000;background:#fff;color:#000;cursor:pointer}
+  #cookie-banner button:hover,.cookie-settings:hover{background:#000;color:#fff}
 </style>
+<script>
+(function () {
+  var ID = 'G-G9HEB6V4ZZ';
+  var KEY = 'saw-analytics-consent';
+  function readChoice() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function saveChoice(value) { try { localStorage.setItem(KEY, value); } catch (e) {} }
+  function loadAnalytics() {
+    if (window.__sawAnalyticsLoaded) return;
+    window.__sawAnalyticsLoaded = true;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', ID);
+  }
+  function removeAnalyticsCookies() {
+    var host = location.hostname;
+    document.cookie.split(';').forEach(function (part) {
+      var name = part.split('=')[0].trim();
+      if (name === '_ga' || name.indexOf('_ga_') === 0 || name === '_gid' || name.indexOf('_gat') === 0) {
+        document.cookie = name + '=; Max-Age=0; path=/';
+        document.cookie = name + '=; Max-Age=0; path=/; domain=' + host;
+        document.cookie = name + '=; Max-Age=0; path=/; domain=.' + host;
+        document.cookie = name + '=; Max-Age=0; path=/; domain=.schwarz-auf-weiss.net';
+      }
+    });
+  }
+  function hideBanner() {
+    var b = document.getElementById('cookie-banner');
+    if (b) b.remove();
+  }
+  function showBanner() {
+    hideBanner();
+    var box = document.createElement('div');
+    box.id = 'cookie-banner';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-label', 'Einwilligung zu Google Analytics');
+    box.innerHTML = '<p>Diese Website möchte Google Analytics verwenden, um die Nutzung der Seiten statistisch auszuwerten. Google Analytics wird nur geladen, wenn Sie zustimmen. Mehr dazu steht in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>' +
+      '<div class="cookie-actions"><button type="button" data-choice="denied">Ablehnen</button><button type="button" data-choice="granted">Akzeptieren</button></div>';
+    box.addEventListener('click', function (event) {
+      var choice = event.target && event.target.getAttribute('data-choice');
+      if (!choice) return;
+      saveChoice(choice);
+      hideBanner();
+      if (choice === 'granted') {
+        loadAnalytics();
+      } else {
+        removeAnalyticsCookies();
+        if (window.__sawAnalyticsLoaded) location.reload();
+      }
+    });
+    document.body.appendChild(box);
+  }
+  window.sawCookieSettings = showBanner;
+  document.addEventListener('click', function (event) {
+    if (event.target && event.target.closest && event.target.closest('.cookie-settings')) {
+      event.preventDefault();
+      showBanner();
+    }
+  });
+  var choice = readChoice();
+  if (choice === 'granted') {
+    loadAnalytics();
+  } else if (choice !== 'denied') {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', showBanner);
+    else showBanner();
+  }
+})();
+</script>
 </head>
 <body>
 <a class="back" href="index.html">← Zurück</a>
@@ -46,8 +125,16 @@
   <p>Eine Übermittlung personenbezogener Daten in die USA stützt sich auf den Angemessenheitsbeschluss der Europäischen Kommission zum EU-US Data Privacy Framework (Art. 45 DSGVO). GitHub gehört zu Microsoft; Microsoft ist unter diesem Rahmen zertifiziert.</p>
   <p>Weitere Informationen enthält die <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.</p>
 
-  <h2>3. Keine Cookies, kein Tracking</h2>
-  <p>Diese Website verwendet keine Cookies, keine Analyse- oder Tracking-Dienste und keine Formulare. Es werden keine personenbezogenen Daten über Formulare erhoben. Beim Aufruf werden keine externen Ressourcen geladen, etwa Schriften oder Skripte von Drittanbietern.</p>
+  <h2>3. Google Analytics</h2>
+  <p>Diese Website verwendet Google Analytics 4, einen Dienst zur Analyse der Websitenutzung der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland.</p>
+  <p>Google Analytics wird erst geladen, wenn Sie im Einwilligungshinweis auf „Akzeptieren“ klicken. Wenn Sie auf „Ablehnen“ klicken oder noch keine Auswahl getroffen haben, wird das Skript von Google nicht geladen und es werden keine Cookies von Google Analytics gesetzt. Diese Website hat keine Formulare.</p>
+  <p>Nach Ihrer Einwilligung kann Google Analytics Cookies auf Ihrem Gerät speichern, insbesondere das Cookie <code>_ga</code>, um wiederkehrende Besuche zu unterscheiden. Dabei werden Informationen über Ihren Besuch verarbeitet, zum Beispiel die aufgerufenen Seiten, der Zeitpunkt des Aufrufs, der ungefähre Standort, der verwendete Browser und das Gerät. Diese Informationen dienen dazu, die Nutzung dieser Website statistisch auszuwerten.</p>
+  <p>Rechtsgrundlage für das Speichern und Auslesen von Informationen auf Ihrem Gerät und für die anschließende Verarbeitung ist Ihre Einwilligung nach § 25 Abs. 1 TDDDG und Art. 6 Abs. 1 lit. a DSGVO.</p>
+  <p>Ihre Auswahl wird im lokalen Speicher Ihres Browsers gespeichert, damit der Einwilligungshinweis nicht bei jedem Seitenaufruf erneut erscheint.</p>
+  <p>Sie können Ihre Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen oder Ihre Auswahl ändern: <button type="button" class="cookie-settings">Cookie-Einstellungen</button>. Nach einem Widerruf werden die Cookies von Google Analytics gelöscht.</p>
+  <p>Die Daten können an die Google LLC in den USA übermittelt werden. Eine solche Übermittlung stützt sich auf den Angemessenheitsbeschluss der Europäischen Kommission zum EU-US Data Privacy Framework (Art. 45 DSGVO). Die Google LLC ist unter diesem Rahmen zertifiziert.</p>
+  <p>Die Ereignisdaten in Google Analytics werden nach 2 Monaten gelöscht.</p>
+  <p>Weitere Informationen enthält die <a href="https://policies.google.com/privacy">Datenschutzerklärung von Google</a>.</p>
 
   <h2>4. Ihre Rechte</h2>
   <p>Sie haben gegenüber dem Verantwortlichen die folgenden Rechte, soweit die gesetzlichen Voraussetzungen vorliegen (Art. 15 bis 21 DSGVO):</p>
@@ -63,7 +150,7 @@
   <h2>5. Beschwerderecht</h2>
   <p>Sie haben das Recht, sich bei einer Datenschutzaufsichtsbehörde zu beschweren. Zuständig ist insbesondere der Landesbeauftragte für den Datenschutz und die Informationsfreiheit Baden-Württemberg (LfDI Baden-Württemberg), Lautenschlagerstraße 20, 70173 Stuttgart, <a href="https://www.baden-wuerttemberg.datenschutz.de/">www.baden-wuerttemberg.datenschutz.de</a>.</p>
 
-  <p class="stand">Stand: November 2026</p>
+  <p class="stand">Stand: Dezember 2026</p>
 </main>
 <footer><a class="edit-link" href="https://github.com/patricksbrzesny/schwarz-auf-weiss-web/edit/main/datenschutz.html">schwarz-auf-weiss.net</a>
 <nav class="legal"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
