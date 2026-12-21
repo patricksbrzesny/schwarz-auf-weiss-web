@@ -29,79 +29,11 @@
   #cookie-banner .cookie-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
   #cookie-banner button,.cookie-settings{font:inherit;font-size:.9rem;padding:8px 16px;border:2px solid #000;background:#fff;color:#000;cursor:pointer}
   #cookie-banner button:hover,.cookie-settings:hover{background:#000;color:#fff}
+  footer .cookie-settings{font:inherit;font-size:.75rem;padding:0;border:0;background:none;color:#000;cursor:pointer;margin:0 .8em;letter-spacing:.04em}
+  footer .cookie-settings:hover{background:none;color:#000;text-decoration:underline}
 </style>
-<script>
-(function () {
-  var ID = 'G-G9HEB6V4ZZ';
-  var KEY = 'saw-analytics-consent';
-  function readChoice() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
-  function saveChoice(value) { try { localStorage.setItem(KEY, value); } catch (e) {} }
-  function loadAnalytics() {
-    if (window.__sawAnalyticsLoaded) return;
-    window.__sawAnalyticsLoaded = true;
-    var s = document.createElement('script');
-    s.async = true;
-    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
-    document.head.appendChild(s);
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { window.dataLayer.push(arguments); };
-    window.gtag('js', new Date());
-    window.gtag('config', ID);
-  }
-  function removeAnalyticsCookies() {
-    var host = location.hostname;
-    document.cookie.split(';').forEach(function (part) {
-      var name = part.split('=')[0].trim();
-      if (name === '_ga' || name.indexOf('_ga_') === 0 || name === '_gid' || name.indexOf('_gat') === 0) {
-        document.cookie = name + '=; Max-Age=0; path=/';
-        document.cookie = name + '=; Max-Age=0; path=/; domain=' + host;
-        document.cookie = name + '=; Max-Age=0; path=/; domain=.' + host;
-        document.cookie = name + '=; Max-Age=0; path=/; domain=.schwarz-auf-weiss.net';
-      }
-    });
-  }
-  function hideBanner() {
-    var b = document.getElementById('cookie-banner');
-    if (b) b.remove();
-  }
-  function showBanner() {
-    hideBanner();
-    var box = document.createElement('div');
-    box.id = 'cookie-banner';
-    box.setAttribute('role', 'dialog');
-    box.setAttribute('aria-label', 'Einwilligung zu Google Analytics');
-    box.innerHTML = '<p>Diese Website möchte Google Analytics verwenden, um die Nutzung der Seiten statistisch auszuwerten. Google Analytics wird nur geladen, wenn Sie zustimmen. Mehr dazu steht in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>' +
-      '<div class="cookie-actions"><button type="button" data-choice="denied">Ablehnen</button><button type="button" data-choice="granted">Akzeptieren</button></div>';
-    box.addEventListener('click', function (event) {
-      var choice = event.target && event.target.getAttribute('data-choice');
-      if (!choice) return;
-      saveChoice(choice);
-      hideBanner();
-      if (choice === 'granted') {
-        loadAnalytics();
-      } else {
-        removeAnalyticsCookies();
-        if (window.__sawAnalyticsLoaded) location.reload();
-      }
-    });
-    document.body.appendChild(box);
-  }
-  window.sawCookieSettings = showBanner;
-  document.addEventListener('click', function (event) {
-    if (event.target && event.target.closest && event.target.closest('.cookie-settings')) {
-      event.preventDefault();
-      showBanner();
-    }
-  });
-  var choice = readChoice();
-  if (choice === 'granted') {
-    loadAnalytics();
-  } else if (choice !== 'denied') {
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', showBanner);
-    else showBanner();
-  }
-})();
-</script>
+<script src="js/saw-bi.js"></script>
+<script src="js/saw-consent.js"></script>
 </head>
 <body>
 <a class="back" href="index.html">← Zurück</a>
@@ -128,7 +60,7 @@
   </address>
 </main>
 <footer><a class="edit-link" href="https://github.com/patricksbrzesny/schwarz-auf-weiss-web/edit/main/impressum.html">schwarz-auf-weiss.net</a>
-<nav class="legal"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+<nav class="legal"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><button type="button" class="cookie-settings">Cookie-Einstellungen</button></nav>
 </footer>
 </body>
 </html>

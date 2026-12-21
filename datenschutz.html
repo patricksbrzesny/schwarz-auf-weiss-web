@@ -29,79 +29,11 @@
   #cookie-banner .cookie-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
   #cookie-banner button,.cookie-settings{font:inherit;font-size:.9rem;padding:8px 16px;border:2px solid #000;background:#fff;color:#000;cursor:pointer}
   #cookie-banner button:hover,.cookie-settings:hover{background:#000;color:#fff}
+  footer .cookie-settings{font:inherit;font-size:.75rem;padding:0;border:0;background:none;color:#000;cursor:pointer;margin:0 .8em;letter-spacing:.04em}
+  footer .cookie-settings:hover{background:none;color:#000;text-decoration:underline}
 </style>
-<script>
-(function () {
-  var ID = 'G-G9HEB6V4ZZ';
-  var KEY = 'saw-analytics-consent';
-  function readChoice() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
-  function saveChoice(value) { try { localStorage.setItem(KEY, value); } catch (e) {} }
-  function loadAnalytics() {
-    if (window.__sawAnalyticsLoaded) return;
-    window.__sawAnalyticsLoaded = true;
-    var s = document.createElement('script');
-    s.async = true;
-    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
-    document.head.appendChild(s);
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { window.dataLayer.push(arguments); };
-    window.gtag('js', new Date());
-    window.gtag('config', ID);
-  }
-  function removeAnalyticsCookies() {
-    var host = location.hostname;
-    document.cookie.split(';').forEach(function (part) {
-      var name = part.split('=')[0].trim();
-      if (name === '_ga' || name.indexOf('_ga_') === 0 || name === '_gid' || name.indexOf('_gat') === 0) {
-        document.cookie = name + '=; Max-Age=0; path=/';
-        document.cookie = name + '=; Max-Age=0; path=/; domain=' + host;
-        document.cookie = name + '=; Max-Age=0; path=/; domain=.' + host;
-        document.cookie = name + '=; Max-Age=0; path=/; domain=.schwarz-auf-weiss.net';
-      }
-    });
-  }
-  function hideBanner() {
-    var b = document.getElementById('cookie-banner');
-    if (b) b.remove();
-  }
-  function showBanner() {
-    hideBanner();
-    var box = document.createElement('div');
-    box.id = 'cookie-banner';
-    box.setAttribute('role', 'dialog');
-    box.setAttribute('aria-label', 'Einwilligung zu Google Analytics');
-    box.innerHTML = '<p>Diese Website möchte Google Analytics verwenden, um die Nutzung der Seiten statistisch auszuwerten. Google Analytics wird nur geladen, wenn Sie zustimmen. Mehr dazu steht in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>' +
-      '<div class="cookie-actions"><button type="button" data-choice="denied">Ablehnen</button><button type="button" data-choice="granted">Akzeptieren</button></div>';
-    box.addEventListener('click', function (event) {
-      var choice = event.target && event.target.getAttribute('data-choice');
-      if (!choice) return;
-      saveChoice(choice);
-      hideBanner();
-      if (choice === 'granted') {
-        loadAnalytics();
-      } else {
-        removeAnalyticsCookies();
-        if (window.__sawAnalyticsLoaded) location.reload();
-      }
-    });
-    document.body.appendChild(box);
-  }
-  window.sawCookieSettings = showBanner;
-  document.addEventListener('click', function (event) {
-    if (event.target && event.target.closest && event.target.closest('.cookie-settings')) {
-      event.preventDefault();
-      showBanner();
-    }
-  });
-  var choice = readChoice();
-  if (choice === 'granted') {
-    loadAnalytics();
-  } else if (choice !== 'denied') {
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', showBanner);
-    else showBanner();
-  }
-})();
-</script>
+<script src="js/saw-bi.js"></script>
+<script src="js/saw-consent.js"></script>
 </head>
 <body>
 <a class="back" href="index.html">← Zurück</a>
@@ -125,16 +57,15 @@
   <p>Eine Übermittlung personenbezogener Daten in die USA stützt sich auf den Angemessenheitsbeschluss der Europäischen Kommission zum EU-US Data Privacy Framework (Art. 45 DSGVO). GitHub gehört zu Microsoft; Microsoft ist unter diesem Rahmen zertifiziert.</p>
   <p>Weitere Informationen enthält die <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.</p>
 
-  <h2>3. Google Analytics</h2>
-  <p>Diese Website verwendet Google Analytics 4, einen Dienst zur Analyse der Websitenutzung der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland.</p>
-  <p>Google Analytics wird erst geladen, wenn Sie im Einwilligungshinweis auf „Akzeptieren“ klicken. Wenn Sie auf „Ablehnen“ klicken oder noch keine Auswahl getroffen haben, wird das Skript von Google nicht geladen und es werden keine Cookies von Google Analytics gesetzt. Diese Website hat keine Formulare.</p>
-  <p>Nach Ihrer Einwilligung kann Google Analytics Cookies auf Ihrem Gerät speichern, insbesondere das Cookie <code>_ga</code>, um wiederkehrende Besuche zu unterscheiden. Dabei werden Informationen über Ihren Besuch verarbeitet, zum Beispiel die aufgerufenen Seiten, der Zeitpunkt des Aufrufs, der ungefähre Standort, der verwendete Browser und das Gerät. Diese Informationen dienen dazu, die Nutzung dieser Website statistisch auszuwerten.</p>
-  <p>Rechtsgrundlage für das Speichern und Auslesen von Informationen auf Ihrem Gerät und für die anschließende Verarbeitung ist Ihre Einwilligung nach § 25 Abs. 1 TDDDG und Art. 6 Abs. 1 lit. a DSGVO.</p>
-  <p>Ihre Auswahl wird im lokalen Speicher Ihres Browsers gespeichert, damit der Einwilligungshinweis nicht bei jedem Seitenaufruf erneut erscheint.</p>
-  <p>Sie können Ihre Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen oder Ihre Auswahl ändern: <button type="button" class="cookie-settings">Cookie-Einstellungen</button>. Nach einem Widerruf werden die Cookies von Google Analytics gelöscht.</p>
-  <p>Die Daten können an die Google LLC in den USA übermittelt werden. Eine solche Übermittlung stützt sich auf den Angemessenheitsbeschluss der Europäischen Kommission zum EU-US Data Privacy Framework (Art. 45 DSGVO). Die Google LLC ist unter diesem Rahmen zertifiziert.</p>
-  <p>Die Ereignisdaten in Google Analytics werden nach 2 Monaten gelöscht.</p>
-  <p>Weitere Informationen enthält die <a href="https://policies.google.com/privacy">Datenschutzerklärung von Google</a>.</p>
+  <h2>3. Cookies und eigene Auswertung</h2>
+  <p>Diese Website verwendet Cookies und vergleichbare Speichertechniken im Browser. Die eigene Auswertung erfolgt ohne Drittanbieter. Nutzungsdaten der eigenen Auswertung werden nicht an Dritte übermittelt.</p>
+  <p>Technisch notwendig ist das Cookie <code>saw_consent</code>. Es speichert, ob Sie der eigenen Auswertung zugestimmt oder sie abgelehnt haben, damit der Einwilligungshinweis nicht bei jedem Seitenaufruf erneut erscheint und Ihre Auswahl berücksichtigt werden kann. Die Speicherdauer beträgt 12 Monate. Rechtsgrundlage für dieses notwendige Cookie ist § 25 Abs. 2 TDDDG.</p>
+  <p>Darüber hinaus kann die Website eigene Cookies und einen lokalen Ereignisspeicher für eine interne statistische Auswertung der Website-Nutzung verwenden. Zweck ist die eigene Business Intelligence der Schwarz auf Weiss AG, insbesondere welche Seiten aufgerufen werden. Diese Auswertung startet nur, wenn Sie im Einwilligungshinweis auf „Zustimmen“ klicken. Wenn Sie auf „Ablehnen“ klicken oder noch keine Auswahl getroffen haben, werden keine Auswertungs-Cookies gesetzt und keine Nutzungsereignisse erfasst.</p>
+  <p>Nach Ihrer Einwilligung setzt die Website das Cookie <code>saw_vid</code> mit einer zufälligen Besuchskennung für 180 Tage und das Sitzungs-Cookie <code>saw_sid</code>. Zusätzlich speichert der Browser im lokalen Speicher unter dem Schlüssel <code>saw_bi_events</code> einzelne Nutzungsereignisse, derzeit Seitenaufrufe mit Zeitpunkt, aufgerufener Seite, Seitentitel, Herkunftsseite soweit vorhanden und Spracheinstellung des Browsers. Es werden keine Formulareingaben erfasst. Diese Website hat keine Formulare.</p>
+  <p>Die erfassten Ereignisse bleiben derzeit im Browser des Besuchers und werden nicht an einen Server der Schwarz auf Weiss AG und nicht an Dritte gesendet. Ein eigener Auswertungsendpunkt kann später angebunden werden. Vor einer solchen Anbindung wird diese Datenschutzerklärung angepasst.</p>
+  <p>Rechtsgrundlage für das Speichern und Auslesen der Auswertungsinformationen auf Ihrem Gerät und für die anschließende Verarbeitung ist Ihre Einwilligung nach § 25 Abs. 1 TDDDG und Art. 6 Abs. 1 lit. a DSGVO.</p>
+  <p>Sie können Ihre Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen oder Ihre Auswahl ändern: <button type="button" class="cookie-settings">Cookie-Einstellungen</button>. Nach einem Widerruf oder einer Ablehnung werden die eigenen Auswertungs-Cookies und die lokal gespeicherten Ereignisse gelöscht. Die Entscheidung selbst bleibt im notwendigen Cookie <code>saw_consent</code> gespeichert.</p>
+  <p>Eine früher erteilte Einwilligung in eine andere Auswertung gilt nicht als Einwilligung in die eigene Auswertung. In diesem Fall erscheint der Einwilligungshinweis erneut.</p>
 
   <h2>4. Eingebetteter LinkedIn-Beitrag</h2>
   <p>Auf der Startseite ist ein Beitrag von Joe Justice von LinkedIn eingebettet. Die Einbettung wird von der LinkedIn Ireland Unlimited Company, Wilton Place, Dublin 2, Irland, bereitgestellt.</p>
@@ -158,7 +89,7 @@
   <p class="stand">Stand: Dezember 2026</p>
 </main>
 <footer><a class="edit-link" href="https://github.com/patricksbrzesny/schwarz-auf-weiss-web/edit/main/datenschutz.html">schwarz-auf-weiss.net</a>
-<nav class="legal"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+<nav class="legal"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><button type="button" class="cookie-settings">Cookie-Einstellungen</button></nav>
 </footer>
 </body>
 </html>
