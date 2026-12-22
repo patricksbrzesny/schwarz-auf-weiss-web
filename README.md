@@ -6,6 +6,19 @@ Static site for [www.schwarz-auf-weiss.net](https://www.schwarz-auf-weiss.net), 
 - Sprint 0 Goal: `sprint-zero.html`
 - System architecture, working model and development cycle: `architecture.html`
 
+## After every upgrade
+
+After every published upgrade, include a clickable test link in the final chat
+reply. Link directly to the changed page and include the homepage when the
+change affects the acceptance-test flow:
+
+- Test the application: https://www.schwarz-auf-weiss.net/index.html
+- Test the architecture page: https://www.schwarz-auf-weiss.net/architecture.html
+- Check the published version: https://www.schwarz-auf-weiss.net/versions.html
+
+Verify the live deployment before describing an upgrade as published. If it is
+still deploying or blocked, state that clearly alongside the test link.
+
 ## Automatic versions
 
 Edit the HTML or CSS directly on GitHub and commit to `main`. The publish
