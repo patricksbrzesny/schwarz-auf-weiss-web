@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Continuous Delivery Pipelines · Schwarz auf Weiss</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      max-width: 64rem;
+      margin: 0 auto;
+      padding: clamp(1.25rem, 5vw, 4rem);
+      background: white;
+      color: black;
+      font: 1.125rem/1.6 "Times New Roman", Times, serif;
+    }
+
+    h1 { max-width: 22ch; margin: 1rem 0; font-size: clamp(2.25rem, 5.5vw, 4rem); font-weight: normal; line-height: 1.12; }
+    h2 { margin: 2rem 0 .75rem; font-size: 1.5rem; font-weight: normal; }
+    p, ul { max-width: 60ch; }
+    .byline { margin-bottom: 3rem; }
+    a { color: #0047ab; text-underline-offset: .2em; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+    footer { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid black; font-size: .95rem; }
+    nav { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+  </style>
+  <link rel="stylesheet" href="css/site-state.css">
+  <script src="js/saw-progress.js?v=38" defer></script>
+</head>
+<body>
+  <header>
+    <a href="index.html">Schwarz auf Weiss</a>
+    <h1>Continuous Delivery Pipelines</h1>
+    <p class="byline">How To Build Better Software Faster<br>By Dave Farley</p>
+  </header>
+
+  <main>
+    <h2>The book</h2>
+    <p>Dave Farley's practical handbook introduces deployment pipelines and explains how to build,
+      use and improve them. It connects automated testing with a repeatable path from a change
+      to software that is ready to release.</p>
+    <p>Topics include technical and acceptance testing, automation, version control and infrastructure as code.</p>
+
+    <h2>From the book to this application</h2>
+    <p>This website explores these principles through small product increments, visible acceptance tests
+      and a repeatable reset. The enterprise application of the principles is our own interpretation.</p>
+    <p>This is an independent project, not affiliated with or endorsed by the author.</p>
+
+    <h2>Find the book</h2>
+    <!-- Prototype: use an approved Amazon Associates link and disclosure before earning commission. -->
+    <p><a href="https://www.amazon.de/dp/B096TTQHYM" title="Opens the Amazon.de listing for Dave Farley's book.">View the book on Amazon.de</a></p>
+    <p><a href="https://leanpub.com/cd-pipelines">Book information and digital editions on Leanpub</a></p>
+  </main>
+
+  <footer>
+    <p><a href="https://github.com/patricksbrzesny/schwarz-auf-weiss-web/edit/main/continuous-delivery-pipelines.html">Edit this page on GitHub</a></p>
+    <nav aria-label="Site information">
+      <a href="index.html">Home</a>
+      <a href="architecture.html">System architecture</a>
+      <a data-version-link="versions.html" role="link" aria-disabled="true" tabindex="-1">Versions</a>
+      <a href="impressum.html">Legal Notice</a>
+      <a href="datenschutz.html">Privacy Policy</a>
+    </nav>
+  </footer>
+</body>
+</html>

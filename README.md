@@ -5,6 +5,14 @@ Static site for [www.schwarz-auf-weiss.net](https://www.schwarz-auf-weiss.net), 
 - Home: `index.html`
 - Sprint 0 Goal: `sprint-zero.html`
 - System architecture, working model and development cycle: `architecture.html`
+- Book introduction: `continuous-delivery-pipelines.html`
+
+## Book referral prototype
+
+The book page currently uses an ordinary Amazon.de product link without an
+Associates tracking ID. It does not earn referral commission. Before activating
+commission tracking, replace it with Patrick's approved Amazon Associates link,
+label the paid link clearly, and add the disclosure required by that programme.
 
 ## After every upgrade
 
