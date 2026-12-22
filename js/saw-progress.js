@@ -1,6 +1,12 @@
 /** First-test progress, saved only when the visitor follows the red link. */
 (function (window, document) {
   var COOKIE = 'saw_first_test';
+  var GHERKIN = `Feature: First Acceptance Test
+  Scenario: Save a passed test in this browser
+    Given this website is open in my browser
+    When I click the first test link
+    Then a browser cookie records that the first test passed
+    And the test is shown as passed`;
 
   function passed() {
     return document.cookie.split(';').some(function (part) {
@@ -16,9 +22,9 @@
     box.className = 'article';
     box.setAttribute('aria-label', 'Continuous delivery pipeline progress');
     box.innerHTML =
-      '<p>Given this website is open in your browser.</p>' +
-      '<p>When <a href="#first-test" style="color:#d00000">this link is clicked by you</a>.</p>' +
-      '<p>Then this browser saves the information that this system passed its first Acceptance Test in a cookie.</p>';
+      '<pre style="text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65">' +
+      GHERKIN.replace('I click the first test link', '<a href="#first-test" style="color:#d00000">I click the first test link</a>') +
+      '</pre><p role="status" aria-live="polite"></p>';
     box.querySelector('a').addEventListener('click', function (event) {
       event.preventDefault();
       document.cookie = COOKIE + '=passed; Path=/; SameSite=Lax' +
@@ -29,7 +35,10 @@
   }
 
   function showPassed(box) {
-    box.innerHTML = '<p style="color:#008000" role="status">Then this system passed its first Acceptance Test.</p>';
+    var status = box.querySelector('[role="status"]');
+    status.style.color = '#008000';
+    status.textContent = 'Passed';
+    box.querySelector('a').style.color = '#008000';
   }
 
   window.sawCookieSettings = showIntroduction;
