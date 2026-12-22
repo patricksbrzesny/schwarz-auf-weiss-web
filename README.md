@@ -4,3 +4,24 @@ Static site for [www.schwarz-auf-weiss.net](https://www.schwarz-auf-weiss.net), 
 
 - Home: `index.html`
 - Sprint 0 Goal: `sprint-zero.html`
+
+## Automatic versions
+
+Edit the HTML or CSS directly on GitHub and commit to `main`. The publish
+workflow checks the tests, generates the version history, and publishes the site.
+Use a descriptive commit title: it becomes the description on the Versions page.
+There is no need to change the homepage version label or add a history entry.
+
+Versions 1–34 keep their handwritten descriptions. Starting with Version 35,
+each commit on the main branch's first-parent history gets one version, including
+direct GitHub edits. A merge gets one version. A failed build stays unpublished
+until a later successful build includes it. Re-running a build does not create
+another version. Keep main's history intact to keep numbers stable.
+
+The generated homepage number and history live in the deployment artifact,
+not in automated commits to the source files. This avoids extra bot commits.
+The source HTML remains editable. The existing domain and legal pages are retained.
+
+Local checks: `node --test tests/*.cjs`
+
+Local build: `node scripts/build.cjs` (writes `_site/`)
