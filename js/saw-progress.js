@@ -16,14 +16,20 @@
     box.className = 'article';
     box.setAttribute('aria-label', 'Continuous delivery pipeline progress');
     box.innerHTML =
-      '<p>Click <a href="#first-test" style="color:#d00000">this link</a>, in order to save the information, that you passed the first test in a browser cookie :)</p>';
+      '<p>Given this website is open in your browser.</p>' +
+      '<p>When <a href="#first-test" style="color:#d00000">this link is clicked by you</a>.</p>' +
+      '<p>Then this browser saves the information that this system passed its first Acceptance Test in a cookie.</p>';
     box.querySelector('a').addEventListener('click', function (event) {
       event.preventDefault();
       document.cookie = COOKIE + '=passed; Path=/; SameSite=Lax' +
         (window.location.protocol === 'https:' ? '; Secure' : '');
-      if (passed()) box.remove();
+      if (passed()) showPassed(box);
     });
     document.querySelector('main').appendChild(box);
+  }
+
+  function showPassed(box) {
+    box.innerHTML = '<p style="color:#008000" role="status">Then this system passed its first Acceptance Test.</p>';
   }
 
   window.sawCookieSettings = showIntroduction;
@@ -35,7 +41,8 @@
   });
 
   function initialize() {
-    if (!passed()) showIntroduction();
+    showIntroduction();
+    if (passed()) showPassed(document.getElementById('progress-introduction'));
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initialize);
   else initialize();
