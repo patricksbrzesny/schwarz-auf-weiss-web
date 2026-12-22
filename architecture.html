@@ -40,6 +40,8 @@
     footer { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid black; font-size: .95rem; }
     nav { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
   </style>
+  <script src="js/saw-progress.js?v=38" defer></script>
+  <link rel="stylesheet" href="css/site-state.css">
 </head>
 <body>
   <header>
@@ -92,7 +94,7 @@
             </tr>
             <tr>
               <th scope="row">Supporting pages</th>
-              <td><a href="sprint-zero.html">Sprint 0</a>, <a href="versions.html">version history</a>,
+              <td><a href="sprint-zero.html">Sprint 0</a>, <a data-version-link="versions.html" role="link" aria-disabled="true" tabindex="-1">version history</a>,
                 <a href="impressum.html">legal notice</a>, <a href="datenschutz.html">privacy policy</a>
                 and this architecture page.</td>
             </tr>
@@ -103,8 +105,9 @@
       <p>The learning application has no application server, login or central progress database.
         Progress belongs to this browser and domain. The progress script does not send analytics events.
         Cookies accompany matching website requests under normal browser rules; they are not a shared learner record.</p>
-      <p>Some supporting pages still load the earlier consent and local usage-recording scripts.
-        Those scripts are separate from the homepage's first-test progress mechanism.</p>
+      <p>All pages use the same progress script. Version-history links are disabled until the first test has passed
+        and become disabled again after reset. This is a learning interaction, not access control:
+        the static version-history page remains reachable by its direct address.</p>
     </section>
 
     <section id="model">
@@ -178,7 +181,7 @@
         last successful deployment; the next successful build includes the intervening commits in its history.
         History entries describe commits, so an entry does not imply that it was deployed separately.
         Version numbers remain stable while main's existing history is preserved.</p>
-      <p><a href="versions.html">Read the published version history</a> or
+      <p><a data-version-link="versions.html" role="link" aria-disabled="true" tabindex="-1">Read the published version history</a> or
         <a href="https://github.com/patricksbrzesny/schwarz-auf-weiss-web">inspect the source repository</a>.</p>
     </section>
   </main>
@@ -187,7 +190,7 @@
     <p><a href="https://github.com/patricksbrzesny/schwarz-auf-weiss-web/edit/main/architecture.html">Edit this page on GitHub</a></p>
     <nav aria-label="Site information">
       <a href="index.html">Home</a>
-      <a href="versions.html">Versions</a>
+      <a data-version-link="versions.html" role="link" aria-disabled="true" tabindex="-1">Versions</a>
       <a href="impressum.html">Legal Notice</a>
       <a href="datenschutz.html">Privacy Policy</a>
     </nav>

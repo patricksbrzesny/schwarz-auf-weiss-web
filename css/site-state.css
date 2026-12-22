@@ -1,0 +1,5 @@
+a[aria-disabled="true"] {
+  color: inherit;
+  text-decoration: none;
+  cursor: default;
+}
