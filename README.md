@@ -4,6 +4,7 @@ Static site for [www.schwarz-auf-weiss.net](https://www.schwarz-auf-weiss.net), 
 
 - Home: `index.html`
 - Sprint 0 Goal: `sprint-zero.html`
+- System architecture, working model and development cycle: `architecture.html`
 
 ## Automatic versions
 

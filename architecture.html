@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>System architecture · Schwarz auf Weiss</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      max-width: 64rem;
+      margin: 0 auto;
+      padding: clamp(1.25rem, 5vw, 4rem);
+      background: white;
+      color: black;
+      font: 1.125rem/1.6 "Times New Roman", Times, serif;
+    }
+
+    h1 { margin: 1rem 0 2rem; font-size: clamp(2.5rem, 6vw, 4rem); font-weight: normal; line-height: 1.1; }
+    h2 { margin: 3rem 0 1rem; font-size: 1.75rem; font-weight: normal; }
+    h3 { margin: 1.5rem 0 .5rem; font-size: 1.25rem; }
+    p { max-width: 65ch; }
+    a { color: #0047ab; text-underline-offset: .2em; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+    code { font-size: .9em; overflow-wrap: anywhere; }
+
+    .flow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem 2rem;
+      padding-left: 1.5rem;
+    }
+
+    .flow li { padding-right: 1rem; }
+    .change { color: #c00; }
+    .passed { color: #008000; }
+    .table { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: .75rem .75rem .75rem 0; border-bottom: 1px solid black; text-align: left; vertical-align: top; }
+    footer { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid black; font-size: .95rem; }
+    nav { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html">Schwarz auf Weiss</a>
+    <h1>System architecture</h1>
+    <p>The current implementation of www.schwarz-auf-weiss.net: a static website
+      and a browser-based learning application, delivered through a tested,
+      versioned deployment pipeline.</p>
+    <nav aria-label="On this page">
+      <a href="#runtime">Running system</a>
+      <a href="#model">Working model</a>
+      <a href="#development">Development cycle</a>
+      <a href="#versions">Versioning</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="runtime">
+      <h2>1. Running system</h2>
+      <ol class="flow" aria-label="Runtime flow">
+        <li>Browser requests the website</li>
+        <li>GitHub Pages serves HTML, CSS and JavaScript over HTTPS</li>
+        <li>The browser runs the learning application</li>
+        <li>A cookie remembers the first-test result</li>
+      </ol>
+
+      <div class="table">
+        <table>
+          <caption>Components and responsibilities</caption>
+          <thead>
+            <tr><th scope="col">Component</th><th scope="col">Responsibility</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">GitHub Pages</th>
+              <td>Hosts the generated static files at the existing custom domain.</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="index.html">Homepage</a></th>
+              <td>Contains the learning content, visible Gherkin scenarios and readable CSS in <code>index.html</code>.</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="js/saw-progress.js">Progress script</a></th>
+              <td>Handles the first-test link, checks its cookie, reveals the recovery story and handles reset.</td>
+            </tr>
+            <tr>
+              <th scope="row">Browser cookie</th>
+              <td><code>saw_first_test=passed</code> stores one result. It is a session cookie with Path=/,
+                SameSite=Lax and Secure on HTTPS. It has no explicit expiry and follows browser session rules.</td>
+            </tr>
+            <tr>
+              <th scope="row">Supporting pages</th>
+              <td><a href="sprint-zero.html">Sprint 0</a>, <a href="versions.html">version history</a>,
+                <a href="impressum.html">legal notice</a>, <a href="datenschutz.html">privacy policy</a>
+                and this architecture page.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>The learning application has no application server, login or central progress database.
+        Progress belongs to this browser and domain. The progress script does not send analytics events.
+        Cookies accompany matching website requests under normal browser rules; they are not a shared learner record.</p>
+      <p>Some supporting pages still load the earlier consent and local usage-recording scripts.
+        Those scripts are separate from the homepage's first-test progress mechanism.</p>
+    </section>
+
+    <section id="model">
+      <h2>2. Working model</h2>
+      <h3>The learning loop</h3>
+      <p>A learner reads the written test and performs its linked When step.
+        The application checks an observable result before showing that the test passed.</p>
+      <ol>
+        <li><span class="change">Initial state:</span> the first-test link is red, no passed result is saved,
+          and the recovery story is hidden.</li>
+        <li>The learner clicks the first-test link. The browser attempts to save the cookie.</li>
+        <li><span class="passed">Passed state:</span> only a readable saved cookie turns the link green,
+          displays “Passed” and unlocks the recovery story and reset scenario.</li>
+        <li>The learner clicks reset. The script removes the first-test cookie, clears the passed result
+          and hides the recovery story.</li>
+        <li>The first test can be performed again. Reloading derives the visible state from the cookie.</li>
+      </ol>
+      <p>Reset restores the initial state of this learning exercise. It does not roll back a deployed website version.
+        Completing the exercise demonstrates the specified interaction; it is not an assessment of general ATDD knowledge.</p>
+
+      <h3>How we develop the system</h3>
+      <p>Patrick defines the intent, wording and acceptance criteria, reviews the result, and can edit the HTML
+        directly on GitHub. Codex implements requested changes, checks them and publishes when authorised.
+        Both routes contribute commits to the same repository. New remote edits are fetched and reconciled
+        before further changes are published.</p>
+      <p>The design stays close to the source: ordinary HTML, a short stylesheet, Times New Roman,
+        white space, black text, red actions, green results and blue reference links.
+        There is no frontend framework or client-side build step.</p>
+    </section>
+
+    <section id="development">
+      <h2>3. Development cycle</h2>
+      <ol class="flow" aria-label="Development and delivery flow">
+        <li>Story</li>
+        <li>Gherkin acceptance criteria</li>
+        <li>Small implementation change</li>
+        <li>Commit to main</li>
+        <li>Automated checks</li>
+        <li>Generate site and history</li>
+        <li>Deploy</li>
+        <li>Observe and repeat</li>
+      </ol>
+      <ol>
+        <li>Describe the learner's need and the expected observable behaviour.</li>
+        <li>Write the Given–When–Then scenario in the page so the learner can read it.</li>
+        <li>Edit the HTML, CSS or small progress script, directly on GitHub or in a local checkout.</li>
+        <li>Push or commit to <code>main</code>. The <a href="https://github.com/patricksbrzesny/schwarz-auf-weiss-web/actions/workflows/pages.yml">publishing workflow</a> starts automatically.</li>
+        <li>Node.js 24 runs the acceptance and version-generation checks. A failed check prevents deployment.</li>
+        <li><code>scripts/build.cjs</code> copies the static site into <code>_site/</code>,
+          generates commit history entries and updates the deployed homepage version number.</li>
+        <li>GitHub Actions uploads the site artifact. The deployment job publishes it through GitHub Pages.</li>
+        <li>Inspect the live page and its interactions in a browser. Use feedback to define the next increment.</li>
+      </ol>
+      <p>The automated interaction checks read the Gherkin from the HTML and map its steps to assertions
+        in a simulated browser environment. They cover cookie storage, blocked cookies, recovery unlocking,
+        reset, repetition and reloads. They are custom Node.js tests, rather than a Cucumber runner.
+        Live browser inspection is a separate check; the workflow does not currently run a real browser.</p>
+      <p>The deployment jobs run in order: build must succeed before deploy.
+        The workflow reads repository content and has deployment permissions in its deploy job;
+        it does not write generated changes back to the source branch.</p>
+    </section>
+
+    <section id="versions">
+      <h2>4. Versioning and traceability</h2>
+      <p>Versions 1–34 retain their handwritten history. Starting with Version 35, each commit on main's
+        first-parent history receives the next number. A merge counts as one version.</p>
+      <p>The commit title becomes the history description, accompanied by the commit date and a link
+        to the exact change. Direct GitHub edits and Codex changes follow the same rule.
+        The generated history and homepage label are published together.</p>
+      <p>Re-running a workflow does not create a new version. If a build fails, the live site remains at its
+        last successful deployment; the next successful build includes the intervening commits in its history.
+        History entries describe commits, so an entry does not imply that it was deployed separately.
+        Version numbers remain stable while main's existing history is preserved.</p>
+      <p><a href="versions.html">Read the published version history</a> or
+        <a href="https://github.com/patricksbrzesny/schwarz-auf-weiss-web">inspect the source repository</a>.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p><a href="https://github.com/patricksbrzesny/schwarz-auf-weiss-web/edit/main/architecture.html">Edit this page on GitHub</a></p>
+    <nav aria-label="Site information">
+      <a href="index.html">Home</a>
+      <a href="versions.html">Versions</a>
+      <a href="impressum.html">Legal Notice</a>
+      <a href="datenschutz.html">Privacy Policy</a>
+    </nav>
+  </footer>
+</body>
+</html>
