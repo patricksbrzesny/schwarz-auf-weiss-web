@@ -60,6 +60,7 @@
     .test-action { color: var(--red); }
     .passed .test-action, .test-result { color: var(--green); }
     .test-result { min-height: 1.6em; margin: 1rem 0 0; }
+    .story { max-width: 60ch; }
     #recovery { margin-top: 2rem; }
     #recovery p { max-width: 60ch; }
 
@@ -86,6 +87,7 @@
     </h1>
 
     <section id="progress-introduction" aria-label="First Acceptance Test">
+      <p class="story">As a learner, I want the result of my first acceptance test saved in this browser, so we don't lose progress of Product Increment verification and validation.</p>
       <pre><span class="keyword">Feature:</span> First Acceptance Test
 
   <span class="keyword">Scenario:</span> Save a passed test in this browser
@@ -98,13 +100,15 @@
     </section>
 
     <section id="recovery" aria-label="Recovery story and acceptance test" hidden>
-      <p>As a learner, I want a recovery mechanism that returns me to the previous system state, so I can repeat the first acceptance test with the same or a new product increment.</p>
-      <pre><span class="keyword">Scenario:</span> Reset to make the first test repeatable
-  <span class="keyword">Given</span> the first acceptance test has passed
-  <span class="keyword">When</span> <a class="reset-action test-action" href="#reset" title="Deletes the first-test progress cookie, returns the first test to its initial state, hides this recovery section and disables Versions.">I click this reset link</a>
-  <span class="keyword">Then</span> the saved first result is removed
-  <span class="keyword">And</span> the first test returns to its initial state
-  <span class="keyword">So</span> the system can learn from continuous acceptance tests</pre>
+      <p class="story">As a learner, I want a recovery mechanism that returns me to the previous system state, so I can repeat the first acceptance test with the same or a new product increment.</p>
+      <pre><span class="keyword">Feature:</span> Recovery and repeatability
+
+  <span class="keyword">Scenario:</span> Reset to make the first test repeatable
+    <span class="keyword">Given</span> the first acceptance test has passed
+    <span class="keyword">When</span> <a class="reset-action test-action" href="#reset" title="Deletes the first-test progress cookie, returns the first test to its initial state, hides this recovery section and disables Versions.">I click this reset link</a>
+    <span class="keyword">Then</span> the saved first result is removed
+    <span class="keyword">And</span> the first test returns to its initial state
+    <span class="keyword">So</span> the system can learn from continuous acceptance tests</pre>
     </section>
   </main>
 
