@@ -88,7 +88,7 @@
     box.setAttribute('aria-modal', 'false');
     box.setAttribute('aria-label', 'Einwilligung zu eigenen Cookies');
     box.innerHTML =
-      '<p>Diese Website möchte eigene Cookies verwenden, um die Nutzung der Seiten für die eigene Auswertung und Business Intelligence der Schwarz auf Weiss AG statistisch zu erfassen. Die Auswertung startet nur, wenn Sie zustimmen. Mehr dazu steht in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>' +
+      '<p>Diese Website möchte eigene Cookies verwenden, um die Nutzung der Seiten für die eigene Auswertung statistisch zu erfassen. Die Auswertung startet nur, wenn Sie zustimmen. Mehr dazu steht in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>' +
       '<div class="cookie-actions">' +
       '<button type="button" data-choice="denied">Ablehnen</button>' +
       '<button type="button" data-choice="granted">Zustimmen</button>' +
