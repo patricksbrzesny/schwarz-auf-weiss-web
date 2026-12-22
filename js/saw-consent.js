@@ -1,5 +1,5 @@
 /**
- * First-Party-Einwilligung für eigene Auswertungs-Cookies.
+ * First-party consent for the website's own analytics cookies.
  * Keine Google-Analytics- oder sonstigen Drittanbieter-Skripte.
  */
 (function (window, document) {
@@ -86,12 +86,12 @@
     box.id = 'cookie-banner';
     box.setAttribute('role', 'dialog');
     box.setAttribute('aria-modal', 'false');
-    box.setAttribute('aria-label', 'Einwilligung zu eigenen Cookies');
+    box.setAttribute('aria-label', 'Consent to first-party cookies');
     box.innerHTML =
-      '<p>Diese Website möchte eigene Cookies verwenden, um die Nutzung der Seiten für die eigene Auswertung statistisch zu erfassen. Die Auswertung startet nur, wenn Sie zustimmen. Mehr dazu steht in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>' +
+      '<p>This website would like to use its own cookies to collect statistics on how its pages are used, for its own analysis. Analytics only start if you accept. Find out more in the <a href="datenschutz.html">Privacy Policy</a>.</p>' +
       '<div class="cookie-actions">' +
-      '<button type="button" data-choice="denied">Ablehnen</button>' +
-      '<button type="button" data-choice="granted">Zustimmen</button>' +
+      '<button type="button" data-choice="denied">Decline</button>' +
+      '<button type="button" data-choice="granted">Accept</button>' +
       '</div>';
     box.addEventListener('click', function (event) {
       var choice = event.target && event.target.getAttribute('data-choice');
