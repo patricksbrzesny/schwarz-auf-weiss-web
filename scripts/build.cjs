@@ -50,7 +50,7 @@ function build() {
   }) : [];
 
   fs.mkdirSync(output, { recursive: true });
-  const excluded = new Set(['_site', 'scripts', 'tests', 'README.md', 'node_modules']);
+  const excluded = new Set(['_site', 'scripts', 'tests', 'README.md', 'AGENTS.md', 'node_modules']);
   for (const entry of fs.readdirSync(root)) {
     if (entry.startsWith('.') || excluded.has(entry)) continue;
     fs.cpSync(path.join(root, entry), path.join(output, entry), { recursive: true });
