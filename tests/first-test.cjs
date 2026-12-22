@@ -156,26 +156,24 @@ test('recovery unlocks after passing and the reset scenario is repeatable', () =
       page.open();
       assert.equal(page.recovery.hidden, false);
     },
-    'When I click the reset link': () => page.reset(),
-    'Then the saved first-test result is removed': () => assert.equal(page.cookie(), ''),
+    'When I click this reset link': () => page.reset(),
+    'Then the saved first result is removed': () => assert.equal(page.cookie(), ''),
     'And the first test returns to its initial state': () => {
       assert.equal(page.result.textContent, '');
       assert.equal(page.recovery.hidden, true);
       page.open();
       assert.equal(page.recovery.hidden, true);
-    },
-    'And I can pass the first test again': () => {
-      page.click();
-      assert.equal(page.result.textContent, 'Passed');
-      assert.equal(page.recovery.hidden, false);
     }
   };
   const lines = recoveryScenario.split('\n').map(line => line.trim()).filter(line => /^(Given|When|Then|And) /.test(line));
-  assert.equal(lines.length, 5);
+  assert.equal(lines.length, 4);
   for (let cycle = 0; cycle < 2; cycle++) {
     for (const step of lines) {
       assert.equal(typeof steps[step], 'function', 'Undefined Gherkin step: ' + step);
       steps[step]();
     }
+    page.click();
+    assert.equal(page.result.textContent, 'Passed');
+    assert.equal(page.recovery.hidden, false);
   }
 });

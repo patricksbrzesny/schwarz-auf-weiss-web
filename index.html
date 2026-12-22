@@ -101,10 +101,10 @@
       <p>As a learner, I want a recovery mechanism that returns me to the previous system state, so I can repeat the first acceptance test with the same or a new product increment.</p>
       <pre><span class="keyword">Scenario:</span> Reset to make the first test repeatable
   <span class="keyword">Given</span> the first acceptance test has passed
-  <span class="keyword">When</span> <a class="reset-action test-action" href="#reset" title="Deletes the first-test progress cookie, returns the first test to its initial state, hides this recovery section and disables Versions.">I click the reset link</a>
-  <span class="keyword">Then</span> the saved first-test result is removed
+  <span class="keyword">When</span> <a class="reset-action test-action" href="#reset" title="Deletes the first-test progress cookie, returns the first test to its initial state, hides this recovery section and disables Versions.">I click this reset link</a>
+  <span class="keyword">Then</span> the saved first result is removed
   <span class="keyword">And</span> the first test returns to its initial state
-  <span class="keyword">And</span> I can pass the first test again</pre>
+  <span class="keyword">So</span> I can re-exercise</pre>
     </section>
   </main>
 
