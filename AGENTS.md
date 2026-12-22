@@ -4,7 +4,7 @@ These instructions apply to every AI agent working in this repository.
 
 ## Required after every upgrade
 
-"after every upgrade show a link where I can test in the chat."
+"after every upgrade show a link where your user can test in the chat."
 
 Every agent creating a new version must include a clickable test link in its
 final chat response. Link to the changed page; include the homepage when the
