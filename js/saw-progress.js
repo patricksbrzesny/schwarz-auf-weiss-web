@@ -16,7 +16,7 @@
     box.className = 'article';
     box.setAttribute('aria-label', 'Continuous delivery pipeline progress');
     box.innerHTML =
-      '<p>This website tracks your success in continuous delivery pipeline application in a cookie if you click on <a href="#first-test" style="color:#d00000">I passed the first test</a>.</p>';
+      '<p>Click <a href="#first-test" style="color:#d00000">this link</a>, in order to save the information, that you passed the first test in a browser cookie :)</p>';
     box.querySelector('a').addEventListener('click', function (event) {
       event.preventDefault();
       document.cookie = COOKIE + '=passed; Path=/; SameSite=Lax' +
