@@ -1,56 +1,99 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Applying Continuous Delivery Pipelines · Schwarz auf Weiss</title>
-<style>
-  html,body{margin:0;height:100%;background:#fff;color:#000;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
-  main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 24px 56px;box-sizing:border-box}
-  .article{width:100%;max-width:560px;margin:0 auto 1.8rem}
-  .article p{font-size:1.05rem;line-height:1.65;margin:0 0 1.2rem}
-  .article h2{font-size:1.35rem;margin:1.4rem 0 .6rem}
-  .article a{color:inherit}
-  .linkedin-embed{display:block;width:100%;height:1290px;border:0}
-  @media (max-width:600px){.linkedin-embed{height:1460px}}
-  @media (max-width:340px){.linkedin-embed{height:1580px}}
-  .segue{max-width:680px;margin:0 auto 2rem;font-size:clamp(1.15rem,2.4vw,1.45rem);font-weight:600;line-height:1.45}
-  h1{font-size:clamp(2.2rem,6vw,4.5rem);font-weight:800;letter-spacing:-.02em;margin:0 0 .3em}
-  h1 span{font-weight:300}
-  .subtitle{font-size:clamp(1.1rem,2.6vw,1.6rem);font-weight:300;letter-spacing:.02em;margin:0 0 1.2rem}
-  .line{width:64px;height:4px;background:#000;margin:0 auto 2.4rem}
-  a.cta{display:inline-block;padding:18px 40px;border:3px solid #000;color:#000;text-decoration:none;font-size:1.25rem;font-weight:600;letter-spacing:.04em;transition:all .2s}
-  a.cta:hover{background:#000;color:#fff}
-  .red{color:#d00000}
-  .green{color:#008000}
-  .version{margin-top:10px;letter-spacing:.04em;text-transform:none;font-size:.75rem}
-  .version a{color:#000;text-decoration:underline}
-  footer{position:static;width:100%;padding:0 24px 28px;box-sizing:border-box;text-align:center;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:#000}
-  footer .legal{margin-top:10px;letter-spacing:.04em;text-transform:none;font-size:.75rem}
-  footer .legal a{color:#000;text-decoration:none;margin:0 .8em}
-  footer .legal a:hover{text-decoration:underline}
-  footer a.edit-link{color:inherit;text-decoration:none;cursor:default}
-  footer a.article-link{color:#000;text-decoration:underline}
-  footer a.edit-link:hover,footer a.edit-link:focus,footer a.edit-link:active,footer a.edit-link:visited{color:inherit;text-decoration:none;outline:none}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Applying Continuous Delivery Pipelines · Schwarz auf Weiss</title>
+  <style>
+    :root {
+      --black: #000;
+      --white: #fff;
+      --red: #c00;
+      --green: #008000;
+      --blue: #0047ab;
+    }
 
-  #cookie-banner{position:fixed;left:16px;right:16px;bottom:16px;z-index:20;max-width:560px;margin:0 auto;background:#fff;color:#000;border:2px solid #000;padding:16px 18px;font-size:.9rem;line-height:1.5;letter-spacing:normal;text-transform:none;text-align:left;box-sizing:border-box}
-  #cookie-banner p{margin:0 0 12px;font-size:.9rem;line-height:1.5;max-width:none}
-  #cookie-banner a{color:#000}
-  #cookie-banner .cookie-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
-  #cookie-banner button,.cookie-settings{font:inherit;font-size:.9rem;padding:8px 16px;border:2px solid #000;background:#fff;color:#000;cursor:pointer}
-  #cookie-banner button:hover,.cookie-settings:hover{background:#000;color:#fff}
-  footer .cookie-settings{font:inherit;font-size:.75rem;padding:0;border:0;background:none;color:#000;cursor:pointer;margin:0 .8em;letter-spacing:.04em}
-  footer .cookie-settings:hover{background:none;color:#000;text-decoration:underline}
-</style>
-<script src="js/saw-progress.js?v=30"></script>
+    * { box-sizing: border-box; }
+
+    body {
+      max-width: 64rem;
+      margin: 0 auto;
+      padding: clamp(1.25rem, 5vw, 4rem);
+      background: var(--white);
+      color: var(--black);
+      font-family: "Times New Roman", Times, serif;
+      font-size: 1.125rem;
+      line-height: 1.6;
+    }
+
+    h1 {
+      max-width: 22ch;
+      margin: 0 0 3rem;
+      font-size: clamp(2.25rem, 5.5vw, 4rem);
+      font-weight: normal;
+      line-height: 1.12;
+    }
+
+    a {
+      color: var(--blue);
+      text-underline-offset: .2em;
+    }
+
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+    pre {
+      margin: 0;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font: inherit;
+      line-height: 1.8;
+    }
+
+    .keyword { font-weight: bold; }
+    .test-action { color: var(--red); }
+    .passed .test-action, .test-result { color: var(--green); }
+    .test-result { min-height: 1.6em; margin: 1rem 0 0; }
+
+    footer {
+      margin-top: 4rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--black);
+      font-size: .95rem;
+    }
+
+    footer p { margin: 0 0 .75rem; }
+    nav { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+    .version { margin-top: .75rem; }
+  </style>
+  <script src="js/saw-progress.js?v=31" defer></script>
 </head>
 <body>
-<main>
-  <h1>An application of CONTINUOUS DELIVERY PIPELINES with large scale enterprises</h1>
-</main>
-<footer><div style="letter-spacing:.05em;text-transform:none;font-size:.9rem;margin-bottom:8px">Written bei Patrick Sbrzesny. Inspired by <a class="article-link" href="https://lnkd.in/p/gvjtH58u">Joe Justice</a>, Steffen Kaup and Qihui Jiang, helped by AI.</div><a class="edit-link" href="https://github.com/patricksbrzesny/schwarz-auf-weiss-web/edit/main/index.html">schwarz-auf-weiss.net</a>
-<nav class="legal"><a href="impressum.html">Legal Notice</a><a href="datenschutz.html">Privacy Policy</a><a href="#progress-introduction" class="cookie-settings">Cookie Settings</a></nav>
-<div class="version">Version 30 · <a href="versions.html">Versions</a></div>
-</footer>
+  <main>
+    <h1>An application of CONTINUOUS DELIVERY PIPELINES with large scale enterprises</h1>
+
+    <section id="progress-introduction" aria-label="First Acceptance Test">
+      <pre><span class="keyword">Feature:</span> First Acceptance Test
+  <span class="keyword">Scenario:</span> Save a passed test in this browser
+    <span class="keyword">Given</span> this website is open in my browser
+    <span class="keyword">When</span> <a class="test-action" href="#first-test">I click the first test link</a>
+    <span class="keyword">Then</span> a browser cookie records that the first test passed
+    <span class="keyword">And</span> the test is shown as passed</pre>
+      <p class="test-result" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Written bei Patrick Sbrzesny. Inspired by
+      <a href="https://lnkd.in/p/gvjtH58u">Joe Justice</a>,
+      Steffen Kaup and Qihui Jiang, helped by AI.
+    </p>
+    <p><a href="https://github.com/patricksbrzesny/schwarz-auf-weiss-web/edit/main/index.html">schwarz-auf-weiss.net</a></p>
+    <nav aria-label="Legal and cookie information">
+      <a href="impressum.html">Legal Notice</a>
+      <a href="datenschutz.html">Privacy Policy</a>
+      <a class="cookie-settings" href="#progress-introduction">Cookie Settings</a>
+    </nav>
+    <p class="version">Version 31 · <a href="versions.html">Versions</a></p>
+  </footer>
 </body>
 </html>
