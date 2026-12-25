@@ -32,10 +32,17 @@ function renderHistory(html, commits) {
     '\n    ' + html.slice(ending);
 }
 
-function renderIndex(html, commits) {
+function renderHeader(html, file, commits) {
+  const marker = '<!-- application-header -->';
+  if (!html.includes(marker)) throw new Error('Missing header marker: ' + file);
   const version = firstVersion - 1 + commits.length;
-  if (!/Version \d+ ·/.test(html)) throw new Error('Missing homepage version label');
-  return html.replace(/Version \d+ ·/, `Version ${version} ·`);
+  const revision = commits.length ? commits[commits.length - 1].sha : baseline;
+  const source = repository + '/blob/' + revision + '/' + encodeURIComponent(file);
+  const header = `<nav class="application-header" aria-label="Application">
+    <a href="${source}">Version ${version}</a>
+    <a href="architecture.html">System Architecture</a>
+  </nav>`;
+  return html.replace(marker, header);
 }
 
 function build() {
@@ -58,11 +65,13 @@ function build() {
   fs.writeFileSync(path.join(output, 'versions.html'), renderHistory(
     fs.readFileSync(path.join(root, 'versions.html'), 'utf8'), commits
   ));
-  fs.writeFileSync(path.join(output, 'index.html'), renderIndex(
-    fs.readFileSync(path.join(root, 'index.html'), 'utf8'), commits
-  ));
+  for (const file of fs.readdirSync(root).filter(name => name.endsWith('.html'))) {
+    fs.writeFileSync(path.join(output, file), renderHeader(
+      fs.readFileSync(path.join(output, file), 'utf8'), file, commits
+    ));
+  }
   console.log(`Built Version ${firstVersion - 1 + commits.length} with ${commits.length} automatic history entries.`);
 }
 
-module.exports = { versionEntries, renderHistory, renderIndex };
+module.exports = { versionEntries, renderHistory, renderHeader };
 if (require.main === module) build();
